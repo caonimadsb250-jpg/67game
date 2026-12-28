@@ -1,121 +1,28 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101827">
-<title>这个世界坏掉了：3D</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>这个世界坏掉了：3D</title>
 <style>
-:root{--glass:rgba(10,18,32,.76);--line:rgba(255,255,255,.18);--cyan:#70e6ff}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101827;color:#fff;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;touch-action:none}
-#game{position:fixed;inset:0}canvas{display:block}
-#hud{position:fixed;inset:0;pointer-events:none}
-.panel{background:var(--glass);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(8px);box-shadow:0 8px 24px #0005}
-#brand{position:absolute;left:12px;top:12px;padding:9px 12px;font-weight:800;letter-spacing:1px;font-size:14px}
-#stats{position:absolute;right:12px;top:12px;padding:9px 12px;text-align:right;font-size:12px;line-height:1.65}
-#tip{position:absolute;left:50%;top:14px;transform:translateX(-50%);padding:8px 12px;font-size:12px;white-space:nowrap;max-width:72vw;overflow:hidden;text-overflow:ellipsis}
-#crosshair{position:absolute;left:50%;top:50%;width:8px;height:8px;border:1px solid #fff9;border-radius:50%;transform:translate(-50%,-50%);display:none}
-#toast{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);padding:10px 16px;font-size:13px;opacity:0;transition:opacity .2s}
-#toast.show{opacity:1}
-#mobile{position:absolute;inset:0;display:none;pointer-events:none}
-#stick{position:absolute;left:20px;bottom:24px;width:126px;height:126px;border-radius:50%;border:1px solid #ffffff55;background:#07101b66;pointer-events:auto;touch-action:none}
-#nub{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#b8f4ffbb;border:2px solid #fff;box-shadow:0 2px 12px #0008}
-#lookHint{position:absolute;right:16px;bottom:150px;font-size:11px;color:#ffffffa8;text-align:right;pointer-events:none}
-.actions{position:absolute;right:16px;bottom:22px;display:grid;grid-template-columns:repeat(2,62px);gap:9px;pointer-events:auto}
-button{border:1px solid #ffffff55;background:#0b1728cc;color:white;border-radius:16px;min-height:52px;padding:8px;font-weight:700;font-size:12px;touch-action:manipulation}
-button:active{background:#24617acc;transform:scale(.97)}
-#desktopHelp{position:absolute;left:12px;bottom:12px;padding:8px 10px;font-size:11px;color:#d6e7f5;line-height:1.6}
-#start{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(140deg,#091321dd,#172943bb)}
-#startCard{width:min(440px,100%);padding:25px;text-align:center}
-#start h1{font-size:clamp(25px,7vw,38px);margin:4px 0 8px;line-height:1.2}
-#start p{color:#c3d4e6;font-size:13px;line-height:1.7}
-#start button{margin-top:12px;width:100%;background:#17617b;font-size:16px;min-height:52px}
-#loading{position:fixed;inset:0;display:grid;place-items:center;background:#101827;z-index:10;font-weight:700}
-@media(pointer:coarse),(max-width:800px){#mobile{display:block}#desktopHelp{display:none}#tip{top:62px}#crosshair{display:none}}
-@media(min-width:801px) and (pointer:fine){#mobile{display:none}#crosshair{display:block}}
-</style>
-</head>
-<body>
-<div id="game"></div>
-<div id="loading">正在拼接这个坏掉的世界……</div>
-<div id="start">
- <div id="startCard" class="panel">
-  <div style="font-size:12px;color:#70e6ff;letter-spacing:3px">A GLITCHED WORLD</div>
-  <h1>这个世界坏掉了：3D</h1>
-  <p>城市看起来很正常……直到你发现天空在闪烁，街道尽头出现了不该存在的东西。<br>收集散落的故障碎片，探索这座城市。</p>
-  <p>手机：左侧摇杆移动，右侧拖动视角。电脑：WASD 移动，鼠标观察。</p>
-  <button id="startBtn">进入这个世界</button>
- </div>
-</div>
-<div id="hud">
- <div id="brand" class="panel">这个世界坏掉了 <span style="color:#70e6ff">: 3D</span></div>
- <div id="stats" class="panel">故障碎片：<b id="count">0</b> / <b id="total">12</b><br>状态：<span id="state">探索中</span></div>
- <div id="tip" class="panel">寻找城市里发光的故障碎片</div>
- <div id="crosshair"></div>
- <div id="toast" class="panel"></div>
- <div id="desktopHelp" class="panel">WASD / 方向键：移动　鼠标：观察<br>Shift：奔跑　空格：跳跃　V：切换视角　E：收集附近碎片</div>
- <div id="mobile">
-  <div id="stick"><div id="nub"></div></div>
-  <div id="lookHint">拖动屏幕右侧<br>转动视角</div>
-  <div class="actions">
-   <button id="camBtn">切换视角</button><button id="runBtn">奔跑</button>
-   <button id="jumpBtn">跳跃</button><button id="useBtn">收集</button>
-  </div>
- </div>
-</div>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101827;color:white;font-family:system-ui,"Microsoft YaHei",sans-serif;touch-action:none}#game{position:fixed;inset:0}#loading,#start{position:fixed;inset:0;display:grid;place-items:center;background:#101827;z-index:5;text-align:center;padding:20px}.card,.panel{background:#101d2ddd;border:1px solid #ffffff35;border-radius:16px;padding:16px;backdrop-filter:blur(8px)}.card{max-width:440px;padding:25px}.card p{font-size:13px;line-height:1.7;color:#c3d4e6}button{background:#125c78;color:white;border:1px solid #ffffff55;border-radius:13px;padding:12px;font-weight:bold;min-height:46px}#start button{width:100%;margin-top:12px;font-size:16px}#hud{display:none;position:fixed;inset:0;pointer-events:none}#brand,#stats,#tip,#help{position:absolute;padding:9px;font-size:12px}#brand{top:10px;left:10px}#stats{top:10px;right:10px;text-align:right}#tip{top:60px;left:50%;transform:translateX(-50%)}#help{bottom:8px;left:8px}#stick{position:absolute;left:18px;bottom:20px;width:120px;height:120px;border:1px solid #aaa;border-radius:50%;background:#07101b88;pointer-events:auto;touch-action:none}#nub{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#b8f4ffcc;border:2px solid white}.actions{position:absolute;right:12px;bottom:18px;display:grid;grid-template-columns:repeat(2,65px);gap:8px;pointer-events:auto}#look{position:absolute;right:12px;bottom:145px;font-size:11px;text-align:right;color:#ddd}#toast{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);opacity:0}#toast.show{opacity:1}@media(min-width:801px) and (pointer:fine){#stick,.actions,#look{display:none}}@media(max-width:800px){#help{display:none}}
+</style></head><body><div id="game"></div><div id="loading">正在拼接这个坏掉的世界……</div>
+<div id="start" style="display:none"><div class="card"><div style="color:#70e6ff;letter-spacing:3px">A GLITCHED WORLD</div><h1>这个世界坏掉了：3D</h1><p>探索低多边形城市，收集 12 个故障碎片。<br>手机：左侧摇杆移动，右侧拖动转视角。<br>电脑：WASD 移动，鼠标观察，Shift 奔跑，空格跳跃，V 切换视角。</p><button id="go">进入这个世界</button></div></div>
+<div id="hud"><div id="brand" class="panel">这个世界坏掉了：3D</div><div id="stats" class="panel">故障碎片：<b id="count">0</b> / 12<br><span id="state">探索中</span></div><div id="tip" class="panel">寻找发光的故障碎片</div><div id="help" class="panel">WASD移动 · 鼠标观察 · Shift奔跑 · 空格跳跃 · V切换视角 · E收集</div><div id="stick"><div id="nub"></div></div><div id="look">拖动右侧屏幕<br>转动视角</div><div class="actions"><button id="cam">切换视角</button><button id="run">奔跑</button><button id="jump">跳跃</button><button id="use">收集</button></div><div id="toast" class="panel"></div></div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
-const $=id=>document.getElementById(id);
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x9ac5d8);
-scene.fog=new THREE.Fog(0x9ac5d8,48,185);
-const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,350);
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
-renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-$('game').appendChild(renderer.domElement);
-
-scene.add(new THREE.HemisphereLight(0xdaf3ff,0x59616c,2.0));
-const sun=new THREE.DirectionalLight(0xfff0cf,2.1);sun.position.set(-45,75,35);sun.castShadow=true;
-sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
-
-const mat=(color,roughness=1)=>new THREE.MeshStandardMaterial({color,roughness});
-const mats={
- grass:mat(0x6c9b72),road:mat(0x3b4654),side:mat(0xb5b6a5),white:mat(0xe8e6d8),
- wall1:mat(0xd9b99a),wall2:mat(0x9db7c4),wall3:mat(0xd2d2bd),wall4:mat(0xb4a6c9),
- roof:mat(0x56616b),dark:mat(0x263440),glass:new THREE.MeshStandardMaterial({color:0x7ec8d7,roughness:.25,metalness:.15}),
- glitch:new THREE.MeshStandardMaterial({color:0x5df5ff,emissive:0x19bde5,emissiveIntensity:2,roughness:.25}),
-};
-const boxGeo=new THREE.BoxGeometry(1,1,1);
-function cube(parent,x,y,z,sx,sy,sz,material,shadow=true){
- const m=new THREE.Mesh(boxGeo,material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=shadow;m.receiveShadow=true;parent.add(m);return m;
-}
-// Ground and city blocks
-cube(scene,0,-.55,0,220,1,220,mats.grass,false);
-const roadMat=mats.road,sideMat=mats.side;
-for(let i=-4;i<=4;i++){
- const p=i*22;
- cube(scene,p,.015,0,7,.08,210,roadMat,false);
- cube(scene,0,.02,p,210,.08,7,roadMat,false);
- // sidewalks on both sides
- for(const off of [-4.6,4.6]){
-  cube(scene,p,.07,off,7,.16,210,sideMat,false);
-  cube(scene,off,.07,p,210,.16,7,sideMat,false);
- }
-}
-// road markings
-const lineMat=mat(0xe8d99a);
-for(let i=-4;i<=4;i++)for(let k=-9;k<=9;k++){
- const p=i*22,z=k*11;
- cube(scene,p,.07,z,0.18,.025,3.2,lineMat,false);
- cube(scene,z,.07,p,3.2,.025,.18,lineMat,false);
-}
-const buildingMats=[mats.wall1,mats.wall2,mats.wall3,mats.wall4];
-const colliders=[];
-let seed=89123;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
-for(let gx=-4;gx<4;gx++)for(let gz=-4;gz<4;gz++){
- const cx=gx*2
+const $=x=>document.getElementById(x);let T;
+try{try{T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(e){T=await import('https://unpkg.com/three@0.160.0/build/three.module.js')}game(T)}catch(e){$('loading').innerHTML='<div><b>3D引擎加载失败</b><p>请检查网络后刷新。也可以关闭省流模式或内容拦截。</p><button onclick="location.reload()">重新加载</button></div>';console.error(e)}
+function game(THREE){
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9ac5d8);scene.fog=new THREE.Fog(0x9ac5d8,55,190);
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,350),renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;$('game').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdaf3ff,0x59616c,2));let sun=new THREE.DirectionalLight(0xfff0cf,2);sun.position.set(-45,75,35);sun.castShadow=true;scene.add(sun);
+const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.9}),ground=mat(0x6c9b72),road=mat(0x3b4654),side=mat(0xb5b6a5),walls=[mat(0xd9b99a),mat(0x9db7c4),mat(0xd2d2bd),mat(0xb4a6c9)],glass=mat(0x7ec8d7),glow=new THREE.MeshStandardMaterial({color:0x5df5ff,emissive:0x19bde5,emissiveIntensity:2});
+const geo=new THREE.BoxGeometry(1,1,1);function cube(x,y,z,sx,sy,sz,m){let o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
+cube(0,-.55,0,220,1,220,ground);
+for(let i=-4;i<=4;i++){let p=i*22;cube(p,0,0,7,.08,210,road);cube(0,0,p,210,.08,7,road);for(let s of [-4.6,4.6]){cube(p,.08,s,7,.16,210,side);cube(s,.08,p,210,.16,7,side)}}
+let seed=12345;const rand=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296),blocks=[];
+for(let gx=-4;gx<4;gx++)for(let gz=-4;gz<4;gz++)for(let sx of [-1,1])for(let sz of [-1,1]){let x=gx*22+sx*(7+rand()*3),z=gz*22+sz*(7+rand()*3),w=5+rand()*4,d=5+rand()*4,h=8+rand()*18;cube(x,h/2,z,w,h,d,walls[Math.floor(rand()*4)]);cube(x,h+.1,z,w+.3,.3,d+.3,mat(0x56616b));for(let y=2;y<h-1;y+=3)cube(x,y,z-d/2-.03,1.1,1.2,.08,glass);blocks.push({x,z,w:w/2+.5,d:d/2+.5})}
+let shards=[];for(let i=0;i<12;i++){let a=i*2.4,x=Math.cos(a)*(13+i%3*17),z=Math.sin(a)*(13+i%4*15),g=new THREE.Group();g.position.set(x,1.3,z);let gem=new THREE.Mesh(new THREE.OctahedronGeometry(.8),glow);g.add(gem);let ring=new THREE.Mesh(new THREE.TorusGeometry(1.1,.05,6,18),mat(0xb8f4ff));g.add(ring);scene.add(g);shards.push(g)}
+let p={x:0,y:0,z:0,yaw:0,pitch:0,vy:0,ground:true},keys={},joy={x:0,y:0},run=false,fp=false,got=0;
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1500)}
+function collect(){let n=-1,b=3.5;shards.forEach((s,i)=>{let d=Math.hypot(s.position.x-p.x,s.position.z-p.z);if(s.visible&&d<b){n=i;b=d}});if(n>=0){shards[n].visible=false;$('count').textContent=++got;if(got===12){$('state').textContent='全部修复';toast('全部碎片收集完成！')}else toast('收集到故障碎片！')}else toast('附近没有碎片')}
+function cam(){fp=!fp;toast(fp?'第一人称':'第三人称')}
+$('cam').onclick=cam;$('run').onclick=()=>run=!run;$('jump').onclick=()=>{if(p.ground){p.vy=8;p.ground=false}};$('use').onclick=collect;
+onkeydown=e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='v')cam();if(e.key.toLowerCase()==='e')collect();if(e.code==='Space'&&p.ground){p.vy=8;p.ground=false}if(e.key==='Shift')run=true};onkeyup=e=>{keys[e.key.toLowerCase()]=false;if(e.key==='Shift')run=false};
+let drag=false,lx=0,ly=0;renderer.domElement.addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.4){drag=true;lx=e.clientX;ly=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)}});renderer.domElement.addEventListener('pointermove',e=>{if(drag){p.yaw-=(e.clientX-lx)*.005;p.pitch=Math.max(-.5,Math.min(.5,p.pitch-(e.clientY-ly)*.003));lx=e.clientX;ly=e.clientY}});['pointerup','pointercancel','lostpointercapture'].forEach(t=>renderer.domElement.addEventListener(t,()=>drag=false));
+let stick=$('stick'),nub=$('nub'),sid=null;stick.addEventListener('pointerdown',e=>{sid=e.pointerId;stick.setPoint
